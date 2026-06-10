@@ -1,0 +1,6 @@
+{
+  "name": "Rossi Pizzaria",
+  "description": "Rossi Pizzaria Franco da Rocha - Peça já pelo WhatsApp",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

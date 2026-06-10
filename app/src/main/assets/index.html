@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rossi Pizzaria - Franco da Rocha</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #C62828;
+            --primary-red-hover: #B71C1C;
+            --primary-green: #2E7D32;
+            --primary-green-hover: #1B5E20;
+            --gold: #FFB300;
+            --gold-light: #FFF8E1;
+            --text-dark: #212121;
+            --text-muted: #666666;
+            --bg-light: #F9F9FB;
+            --bg-card: #FFFFFF;
+            --italian-white: #FFFDF9;
+            --border-color: #EEEEEE;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Space for mobile floating bar */
+        }
+
+        /* Announcement Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary-red), #E53935);
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.95; }
+            50% { opacity: 1; transform: scale(1.005); }
+            100% { opacity: 0.95; }
+        }
+
+        /* Header Layout */
+        header {
+            background-color: var(--italian-white);
+            border-bottom: 2px solid #E0F2F1; /* Subtle green touch */
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        /* Logo Area */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .logo-graphics-svg {
+            width: 76px;
+            height: 76px;
+            filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.15));
+            transition: transform 0.5s ease;
+        }
+
+        .logo-graphics-svg:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .pizzaria-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-top: 8px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .pizzaria-title span {
+            color: var(--primary-green);
+        }
+
+        .pizzaria-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #4CAF50;
+            animation: beacon 1.8s infinite;
+        }
+
+        @keyframes beacon {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        /* Container Main Grid */
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1.6fr 1.0fr;
+                align-items: start;
+            }
+        }
+
+        /* Category Titles */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid var(--primary-red);
+            padding-left: 12px;
+        }
+
+        /* Products Grid */
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .pizza-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Card Component */
+        .pizza-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(198, 40, 40, 0.2);
+        }
+
+        /* Tag Doce/Salgada */
+        .pizza-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pizza-tag.salgada {
+            color: var(--primary-red);
+        }
+
+        .pizza-tag.doce {
+            color: #E91E63;
+        }
+
+        /* Pizza Image Frame */
+        .pizza-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background-color: #F0F0F0;
+            overflow: hidden;
+        }
+
+        .pizza-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pizza-card:hover .pizza-img {
+            transform: scale(1.08);
+        }
+
+        /* Content Details */
+        .pizza-details {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .pizza-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .pizza-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex-grow: 1;
+            min-height: 48px;
+        }
+
+        /* Sizes Selector (Exclusive M3 Pills Style) */
+        .size-selectors {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .size-label {
+            flex-1: 1;
+            flex-grow: 1;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .size-label input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .size-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-dark);
+            transition: var(--transition);
+            min-height: 48px; /* Accessible minimum touch */
+        }
+
+        .size-label input:checked + .size-pill {
+            background-color: var(--gold-light);
+            border-color: var(--gold);
+            color: var(--primary-red);
+            font-weight: 700;
+            box-shadow: inset 0 0 0 1px var(--gold);
+        }
+
+        .size-dimension {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .size-label input:checked + .size-pill .size-dimension {
+            color: var(--primary-red);
+        }
+
+        /* Controls Block (Price, Qty, Add Button) */
+        .card-buy-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 14px;
+        }
+
+        .price-display-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-label-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .price-value-computed {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .qty-and-btn-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Quantity Selector CSS Customizer */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            width: 110px;
+            justify-content: space-between;
+            height: 48px; /* Standard 48dp target */
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            width: 32px;
+            height: 100%;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background-color: rgba(0,0,0,0.05);
+            color: var(--primary-red);
+        }
+
+        .qty-input {
+            width: 36px;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            -moz-appearance: textfield;
+            outline: none;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Primary Add Button */
+        .add-to-cart-btn {
+            flex-grow: 1;
+            height: 48px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(198, 40, 40, 0.15);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary-red-hover);
+            box-shadow: 0 6px 12px rgba(198, 40, 40, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(198, 40, 40, 0.15);
+        }
+
+        /* Cart Box Right Column */
+        .cart-delivery-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sticky-card-box {
+            background-color: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 22px;
+            overflow: hidden;
+        }
+
+        .cart-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .cart-header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-badge-count {
+            background-color: var(--primary-red);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clear-cart-btn {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .clear-cart-btn:hover {
+            background-color: rgba(198, 40, 40, 0.08);
+        }
+
+        /* Cart Empty State */
+        .cart-empty-state {
+            padding: 40px 10px;
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-empty-state i {
+            font-size: 2.5rem;
+            color: #DDD;
+        }
+
+        /* Cart Items List */
+        .cart-items-list {
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 18px;
+            padding-right: 4px;
+        }
+
+        .cart-items-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .cart-items-list::-webkit-scrollbar-thumb {
+            background-color: #DDD;
+            border-radius: 4px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+            gap: 8px;
+            animation: slideIn 0.25s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .cart-item-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cart-item-total {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-green);
+            white-space: nowrap;
+        }
+
+        .remove-single-item-btn {
+            background: none;
+            border: none;
+            color: #BBB;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .remove-single-item-btn:hover {
+            color: var(--primary-red);
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        /* Total Section */
+        .cart-summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--border-color);
+            padding-top: 14px;
+            margin-bottom: 18px;
+        }
+
+        .total-text-lbl {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .total-computed-val {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        /* Delivery Form Styled */
+        .delivery-form-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .delivery-form-title i {
+            color: var(--primary-green);
+        }
+
+        .form-group-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .form-row.two-columns {
+                grid-template-columns: 3fr 1fr;
+            }
+            .form-row.double-columns {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-field-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field-wrapper label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-green);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #AAA;
+            font-size: 0.85rem;
+        }
+
+        /* Required Star indicator */
+        .required-star {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        /* Floating / Large Checkout Button */
+        .checkout-whatsapp-action-btn {
+            width: 100%;
+            height: 52px;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .checkout-whatsapp-action-btn:hover {
+            background-color: var(--primary-green-hover);
+            box-shadow: 0 6px 14px rgba(46, 125, 50, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* Footer Info */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .footer-logo span {
+            color: var(--primary-red);
+        }
+
+        .footer-logo span.green {
+            color: var(--primary-green);
+        }
+
+        .footer-address {
+            color: #AAA;
+        }
+
+        /* Mobile Floating Actions */
+        .mobile-floating-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            z-index: 1000;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-floating-dock {
+                display: none;
+            }
+        }
+
+        .mobile-dock-stats {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-dock-lbl {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .mobile-dock-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .mobile-dock-cart-btn {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(198, 40, 40, 0.2);
+            height: 44px;
+        }
+
+        /* Custom Alert Dialog styling for confirming order */
+        .toast-notify {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-notify i {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Promo Top Banner -->
+    <div class="promo-banner" id="promo-banner">
+        <span>✨ 🏷️ <strong>PROMOÇÃO TERÇA-FEIRA:</strong> Qualquer pizza grande a partir de <strong>R$ 29,90!</strong></span>
+    </div>
+
+    <!-- Pizzaria Header Name -->
+    <header>
+        <div class="logo-container">
+            <!-- Custom Vector SVG Logo representation of Rossi Pizzaria -->
+            <svg class="logo-graphics-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Red Circle Outline -->
+                <circle cx="50" cy="50" r="45" stroke="#C62828" stroke-width="4" fill="#FFFFFF"/>
+                <!-- Green inner edge semicircles or details -->
+                <circle cx="50" cy="50" r="41" stroke="#2E7D32" stroke-width="1" stroke-dasharray="2 3"/>
+                <!-- Pizza Slice Vector Shape -->
+                <path d="M50 20 C54 20, 60 22, 65 24 M50 20 L68 62 C63 67, 52 69, 44 67 C36 65, 33 58, 32 54 L50 20 Z" fill="#FFD54F" stroke="#F57C00" stroke-width="1.5"/>
+                <!-- Pizza Crust (Red Sauce Edge) -->
+                <path d="M50 20 C54 20, 60 22, 65 24 L68 62 C63 63, 56 61, 52 59" stroke="#E53935" stroke-width="2.5" fill="none"/>
+                <!-- Crust edge detail -->
+                <path d="M50 20 C56 20, 63 21, 68 24 L68 25" stroke="#8D6E63" stroke-width="4" stroke-linecap="round"/>
+                <!-- Pepperoni toppings -->
+                <circle cx="48" cy="35" r="4" fill="#D84315"/>
+                <circle cx="58" cy="42" r="5" fill="#D84315"/>
+                <circle cx="44" cy="50" r="4" fill="#D84315"/>
+                <!-- Green Basil/Manjericão leaf overlays -->
+                <path d="M51 28 C52 26, 55 25, 54 29 C52 30, 50 29, 51 28 Z" fill="#2E7D32"/>
+                <path d="M38 42 C39 40, 42 39, 41 43 C39 44, 37 43, 38 42 Z" fill="#2E7D32"/>
+                <path d="M58 53 C59 51, 62 50, 61 54 C59 55, 57 54, 58 53 Z" fill="#2E7D32"/>
+            </svg>
+            <h1 class="pizzaria-title">Rossi <span>Pizzaria</span></h1>
+        </div>
+        <div class="pizzaria-subtitle">
+            <span class="online-dot"></span> Franco da Rocha • Peça já pelo WhatsApp
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+
+        <!-- Left half: Pizza cards menu list -->
+        <section class="menu-column">
+            <h2 class="section-title">
+                <i class="fa-solid fa-pizza-slice" style="color: var(--primary-red)"></i> Nosso Cardápio Artesanal
+            </h2>
+            <div class="pizza-grid" id="pizza-grid-container">
+                <!-- JavaScript generated elements populate this area -->
+            </div>
+        </section>
+
+        <!-- Right half: Order summary cart & Customer delivery info -->
+        <section class="cart-delivery-column" id="cart-delivery-section">
+            
+            <!-- Cart Details Card -->
+            <div class="sticky-card-box">
+                <div class="cart-header-row">
+                    <h3 class="cart-header-title">
+                        <i class="fa-solid fa-cart-shopping" style="color: var(--primary-red)"></i> Seu Carrinho
+                        <span class="cart-badge-count" id="cart-count">0</span>
+                    </h3>
+                    <button class="clear-cart-btn" id="btn-clear-cart" onclick="clearCart()">
+                        <i class="fa-solid fa-trash-can"></i> Limpar
+                    </button>
+                </div>
+
+                <div id="cart-contents-area">
+                    <!-- Dynamic Cart lists item or displays Empty Sate -->
+                    <div class="cart-empty-state" id="cart-empty-msg">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>O seu carrinho está vazio!</p>
+                        <p style="font-size: 0.75rem;">Selecione os sabores de sua preferência ao lado para iniciar seu pedido.</p>
+                    </div>
+                </div>
+
+                <!-- List of items adding dynamically in JS -->
+                <div class="cart-items-list" id="cart-items-row" style="display: none;"></div>
+
+                <!-- Total Row -->
+                <div class="cart-summary-total-row">
+                    <span class="total-text-lbl">Total Geral</span>
+                    <span class="total-computed-val" id="global-total-price">R$ 0,00</span>
+                </div>
+
+                <!-- Delivery Form details -->
+                <h3 class="delivery-form-title">
+                    <i class="fa-solid fa-truck-ramp-box"></i> Dados de Entrega
+                </h3>
+                <form id="delivery-info-form" onsubmit="event.preventDefault();">
+                    <div class="form-group-grid">
+                        
+                        <div class="form-field-wrapper">
+                            <label for="input-client-name">Nome Completo <span class="required-star">*</span></label>
+                            <input class="form-input" type="text" id="input-client-name" placeholder="Ex: Maria Medeiros" required>
+                        </div>
+
+                        <div class="form-row two-columns">
+                            <div class="form-field-wrapper">
+                                <label for="input-client-address">Rua / Logradouro <span class="required-star">*</span></label>
+                                <input class="form-input" type="text" id="input-client-address" placeholder="Ex: Av. Sete de Setembro" required>
+                            </div>
+                            <div class="form-field-wrapper">
+                                <label for="input-client-number">Número <span class="required-star">*</span></label>
+                                <input class="form-input" type="text" id="input-client-number" placeholder="Ex: 50" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row double-columns">
+                            <div class="form-field-wrapper">
+                                <label for="input-client-bairro">Bairro <span class="required-star">*</span></label>
+                                <input class="form-input" type="text" id="input-client-bairro" placeholder="Ex: Centro" required>
+                            </div>
+                            <div class="form-field-wrapper">
+                                <label for="input-client-compl">Complemento</label>
+                                <input class="form-input" type="text" id="input-client-compl" placeholder="Ex: Bloco B Apto 23">
+                            </div>
+                        </div>
+
+                        <div class="form-field-wrapper">
+                            <label for="input-client-phone">Celular (WhatsApp) <span class="required-star">*</span></label>
+                            <input class="form-input" type="tel" id="input-client-phone" placeholder="Ex: (11) 99999-9999" required>
+                        </div>
+
+                    </div>
+
+                    <!-- CTA Action Button -->
+                    <button type="button" class="checkout-whatsapp-action-btn" id="btn-finalise-whatsapp" onclick="checkoutOrder()">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.35rem;"></i> Finalizar Pedido via WhatsApp
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Information -->
+    <footer>
+        <div class="footer-logo">
+            <span>Rossi</span> &nbsp;<span class="green">Pizzaria</span>
+        </div>
+        <p class="footer-address">📍 Franco da Rocha - SP | Telefone: (11) 99252-5810</p>
+        <p style="color: #666; font-size: 0.75rem;">© 2026 Rossi Pizzaria. Todos os direitos reservados. Feito com ❤️ e sabor.</p>
+    </footer>
+
+    <!-- Bottom Action Dock for Mobile view -->
+    <div class="mobile-floating-dock" id="mobile-bottom-bar">
+        <div class="mobile-dock-stats">
+            <span class="mobile-dock-lbl">Seu Pedido</span>
+            <span class="mobile-dock-price" id="mobile-dock-total">R$ 0,00</span>
+        </div>
+        <button class="mobile-dock-cart-btn" onclick="scrollToCartSection()">
+            <i class="fa-solid fa-basket-shopping"></i> Ver Carrinho (<span id="mobile-cart-badge-txt">0</span>)
+        </button>
+    </div>
+
+    <!-- Notification Toast Element -->
+    <div class="toast-notify" id="app-toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message-txt">Adicionado com sucesso!</span>
+    </div>
+
+    <!-- Logic Engine JS -->
+    <script>
+        // Catalog Database
+        const PIZZAS_DATABASE = [
+            {
+                id: 1,
+                name: "Margherita",
+                tag: "salgada",
+                desc: "Molho de tomate caseiro, muçarela premium derretida, rodelas de tomates frescos, manjericão colhido na hora e fio de azeite extra virgem.",
+                image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 25.00,
+                    media: 35.00,
+                    grande: 45.00
+                }
+            },
+            {
+                id: 2,
+                name: "Calabresa",
+                tag: "salgada",
+                desc: "Molho especial de tomate, muçarela, calabresa defumada de primeira qualidade fatiada, cebola roxa bem fininha e azeitonas pretas carnudas.",
+                image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 26.00,
+                    media: 36.00,
+                    grande: 46.00
+                }
+            },
+            {
+                id: 3,
+                name: "Portuguesa",
+                tag: "salgada",
+                desc: "Molho de tomate, muçarela, presunto cozido ralado, ovos de granja fatiados crocantes, cebola, ervilha doce e azeitonas tradicionais.",
+                image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 29.00,
+                    media: 39.00,
+                    grande: 49.00
+                }
+            },
+            {
+                id: 4,
+                name: "Frango com Catupiry",
+                tag: "salgada",
+                desc: "Molho de tomate saboroso, muçarela, peito de frango desfiado temperado artesanalmente e o legítimo requeijão cremoso Catupiry.",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 28.00,
+                    media: 38.00,
+                    grande: 48.00
+                }
+            },
+            {
+                id: 5,
+                name: "Quatro Queijos",
+                tag: "salgada",
+                desc: "Banquete de queijos: molho de tomate, muçarela especial, queijo provolone aromático, parmesão curado ralado e gorgonzola cremoso.",
+                image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 30.00,
+                    media: 40.00,
+                    grande: 50.00
+                }
+            },
+            {
+                id: 6,
+                name: "Pepperoni",
+                tag: "salgada",
+                desc: "Para os amantes de sabor forte: molho de tomate, muçarela, fatias abundantes de pepperoni defumado crocante e orégano chileno.",
+                image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 32.00,
+                    media: 42.00,
+                    grande: 52.00
+                }
+            },
+            {
+                id: 7,
+                name: "Bacon com Milho",
+                tag: "salgada",
+                desc: "Fusão irresistível: molho de tomate, muçarela, generosas fatias de bacon crocante bem dourado e grãos selecionados de milho verde doce.",
+                image: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 27.00,
+                    media: 37.00,
+                    grande: 47.00
+                }
+            },
+            {
+                id: 8,
+                name: "Chocolate com Morango",
+                tag: "doce",
+                desc: "Incrível sobremesa: base levemente salpicada com muçarela, coberta por uma camada espessa de chocolate de panela ao leite e morangos frescos.",
+                image: "https://images.unsplash.com/photo-1620216445547-3dc63c5d6ba8?auto=format&fit=crop&w=500&q=80",
+                pricing: {
+                    broto: 34.00,
+                    media: 44.00,
+                    grande: 54.00
+                }
+            }
+        ];
+
+        // State Store
+        let cart = [];
+
+        // Formatting Helpers
+        function formatMoney(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Initialize Menu catalog render
+        function renderMenuProducts() {
+            const container = document.getElementById("pizza-grid-container");
+            container.innerHTML = "";
+
+            PIZZAS_DATABASE.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "pizza-card";
+                
+                // Add tag label (Doce / Salgada)
+                const isDoce = item.tag === "doce";
+                const tagIcon = isDoce ? '<i class="fa-solid fa-candy-cane"></i> Doce' : '<i class="fa-solid fa-pepper-hot"></i> Salgada';
+                const tagClass = isDoce ? 'doce' : 'salgada';
+
+                card.innerHTML = `
+                    <div class="pizza-tag ${tagClass}">
+                        ${tagIcon}
+                    </div>
+                    <div class="pizza-img-wrapper">
+                        <img src="${item.image}" alt="${item.name}" class="pizza-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80';">
+                    </div>
+                    <div class="pizza-details">
+                        <h3 class="pizza-name">${item.name}</h3>
+                        <p class="pizza-desc">${item.desc}</p>
+                        
+                        <!-- Choice Size selector (interactive buttons) -->
+                        <div class="size-selectors">
+                            <label class="size-label">
+                                <input type="radio" name="size-${item.id}" value="broto" checked onchange="updateCardPriceAndState(${item.id})">
+                                <span class="size-pill">
+                                    <span>Broto</span>
+                                    <span class="size-dimension">25cm</span>
+                                </span>
+                            </label>
+                            <label class="size-label">
+                                <input type="radio" name="size-${item.id}" value="media" onchange="updateCardPriceAndState(${item.id})">
+                                <span class="size-pill">
+                                    <span>Média</span>
+                                    <span class="size-dimension">30cm</span>
+                                </span>
+                            </label>
+                            <label class="size-label">
+                                <input type="radio" name="size-${item.id}" value="grande" onchange="updateCardPriceAndState(${item.id})">
+                                <span class="size-pill">
+                                    <span>Grande</span>
+                                    <span class="size-dimension">35cm</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Price display & Actions Row -->
+                        <div class="card-buy-block">
+                            <div class="price-display-wrapper">
+                                <span class="price-label-text">Preço do tamanho:</span>
+                                <span class="price-value-computed" id="price-target-${item.id}">${formatMoney(item.pricing.broto)}</span>
+                            </div>
+
+                            <div class="qty-and-btn-row">
+                                <!-- Qty Selector -->
+                                <div class="quantity-control">
+                                    <button class="qty-btn" type="button" onclick="adjustProductCardQty(${item.id}, -1)">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                    <input type="number" id="qty-input-${item.id}" class="qty-input" value="1" min="1" max="50" onchange="validateQtyBounds(${item.id})">
+                                    <button class="qty-btn" type="button" onclick="adjustProductCardQty(${item.id}, 1)">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Add to Cart Button -->
+                                <button class="add-to-cart-btn" type="button" onclick="addSelectedToCart(${item.id})">
+                                    <i class="fa-solid fa-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Realtime card price updates on selector changes
+        function updateCardPriceAndState(productId) {
+            const product = PIZZAS_DATABASE.find(p => p.id === productId);
+            if (!product) return;
+
+            const selectedSize = document.querySelector(`input[name="size-${productId}"]:checked`).value;
+            const priceTargetEl = document.getElementById(`price-target-${productId}`);
+            
+            const currentPrice = product.pricing[selectedSize];
+            priceTargetEl.textContent = formatMoney(currentPrice);
+        }
+
+        // Qty Increment/Decrement controls on specific menu element
+        function adjustProductCardQty(productId, adjustment) {
+            const el = document.getElementById(`qty-input-${productId}`);
+            if (!el) return;
+
+            let val = parseInt(el.value) || 1;
+            val += adjustment;
+            if (val < 1) val = 1;
+            if (val > 50) val = 50;
+
+            el.value = val;
+        }
+
+        // Prevent inputs less than 1
+        function validateQtyBounds(productId) {
+            const el = document.getElementById(`qty-input-${productId}`);
+            if (!el) return;
+
+            let val = parseInt(el.value);
+            if (isNaN(val) || val < 1) {
+                el.value = 1;
+            } else if (val > 50) {
+                el.value = 50;
+            }
+        }
+
+        // Action: Push selections intoCart structure
+        function addSelectedToCart(productId) {
+            const product = PIZZAS_DATABASE.find(p => p.id === productId);
+            if (!product) return;
+
+            const selectedSize = document.querySelector(`input[name="size-${productId}"]:checked`).value;
+            const qtyBox = document.getElementById(`qty-input-${productId}`);
+            const qty = parseInt(qtyBox.value) || 1;
+
+            const unitPrice = product.pricing[selectedSize];
+            
+            // Format labels nicely
+            const sizeLabelText = selectedSize === "broto" ? "Broto (25cm)" : selectedSize === "media" ? "Média (30cm)" : "Grande (35cm)";
+
+            // Check if exact same item and size already added
+            const existingIndex = cart.findIndex(it => it.productId === productId && it.size === selectedSize);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += qty;
+            } else {
+                cart.push({
+                    productId: product.id,
+                    name: product.name,
+                    size: selectedSize,
+                    sizeLabel: sizeLabelText,
+                    unitPrice: unitPrice,
+                    quantity: qty
+                });
+            }
+
+            // Reset selected card quantity box to 1 for next actions
+            qtyBox.value = 1;
+
+            // Save, sync, notify UI
+            updateUI();
+            showNoticeToast(`Adicionado: ${qty}x ${product.name} (${sizeLabelText})!`);
+        }
+
+        // Remove item row entirely
+        function removeCartItem(index) {
+            const item = cart[index];
+            cart.splice(index, 1);
+            updateUI();
+            showNoticeToast(`Removido do carrinho: ${item.name}`);
+        }
+
+        // Clear cart fully
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            cart = [];
+            updateUI();
+            showNoticeToast(`O seu carrinho foi limpo!`);
+        }
+
+        // UI View Updater Core
+        function updateUI() {
+            const countEl = document.getElementById("cart-count");
+            const mobileBadgeEl = document.getElementById("mobile-cart-badge-txt");
+            const globalTotalEl = document.getElementById("global-total-price");
+            const mobileDockTotalEl = document.getElementById("mobile-dock-total");
+            
+            const emptyMsgBox = document.getElementById("cart-empty-msg");
+            const itemsListRow = document.getElementById("cart-items-row");
+
+            // Calculate total quantity & price of contents
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalItems += item.quantity;
+                totalPrice += (item.unitPrice * item.quantity);
+            });
+
+            // Update header badges
+            countEl.textContent = totalItems;
+            if (mobileBadgeEl) mobileBadgeEl.textContent = totalItems;
+
+            // Render prices
+            const formattedSum = formatMoney(totalPrice);
+            globalTotalEl.textContent = formattedSum;
+            if (mobileDockTotalEl) mobileDockTotalEl.textContent = formattedSum;
+
+            // Toggle empty state visibility
+            if (cart.length === 0) {
+                emptyMsgBox.style.display = "flex";
+                itemsListRow.style.display = "none";
+                itemsListRow.innerHTML = "";
+            } else {
+                emptyMsgBox.style.display = "none";
+                itemsListRow.style.display = "block";
+                
+                // Populate Cart Items HTML
+                itemsListRow.innerHTML = "";
+                cart.forEach((item, i) => {
+                    const itemSubtotal = item.unitPrice * item.quantity;
+                    const itemDiv = document.createElement("div");
+                    itemDiv.className = "cart-item";
+                    itemDiv.innerHTML = `
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.quantity}x ${item.name}</h4>
+                            <div class="cart-item-meta">${item.sizeLabel} • un: ${formatMoney(item.unitPrice)}</div>
+                        </div>
+                        <span class="cart-item-total">${formatMoney(itemSubtotal)}</span>
+                        <button class="remove-single-item-btn" title="Remover item" onclick="removeCartItem(${i})">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    `;
+                    itemsListRow.appendChild(itemDiv);
+                });
+            }
+
+            // Save progress locally if needed
+            localStorage.setItem('rossi_pizzaria_cart', JSON.stringify(cart));
+        }
+
+        // Trigger floating toast feedback alert
+        function showNoticeToast(message) {
+            const toast = document.getElementById("app-toast");
+            const msgEl = document.getElementById("toast-message-txt");
+            
+            msgEl.textContent = message;
+            toast.classList.add("show");
+
+            // Dismiss after 2.5s gracefully
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        // Smooth scroll focus utility for responsive viewports
+        function scrollToCartSection() {
+            const targetSection = document.getElementById("cart-delivery-section");
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Form fields validator and message formulation engine
+        function checkoutOrder() {
+            // 1. Check if Cart is empty
+            if (cart.length === 0) {
+                alert("O seu carrinho está vazio! Por favor, adicione pizzas ao seu pedido antes de finalizar.");
+                scrollToCartSection();
+                return;
+            }
+
+            // 2. Fetch Form Elements
+            const inpName = document.getElementById("input-client-name");
+            const inpAddr = document.getElementById("input-client-address");
+            const inpNum = document.getElementById("input-client-number");
+            const inpBairro = document.getElementById("input-client-bairro");
+            const inpCompl = document.getElementById("input-client-compl");
+            const inpPhone = document.getElementById("input-client-phone");
+
+            // Simple validation triggers
+            if (!inpName.value.trim()) {
+                alert("Por favor, preencha o seu Nome Completo.");
+                inpName.focus();
+                return;
+            }
+            if (!inpAddr.value.trim()) {
+                alert("Por favor, preencha a sua Rua / Logradouro para entrega.");
+                inpAddr.focus();
+                return;
+            }
+            if (!inpNum.value.trim()) {
+                alert("Por favor, preencha o Número de entrega.");
+                inpNum.focus();
+                return;
+            }
+            if (!inpBairro.value.trim()) {
+                alert("Por favor, informe seu Bairro.");
+                inpBairro.focus();
+                return;
+            }
+            if (!inpPhone.value.trim()) {
+                alert("Por favor, informe um Telefone WhatsApp de contato.");
+                inpPhone.focus();
+                return;
+            }
+
+            // 3. Assemble and Format WhatsApp Text Message (using markdown)
+            let msgStr = "";
+            msgStr += "🍕 *ROSSI PIZZARIA FRANCO DA ROCHA*\n";
+            msgStr += "🛵 *Pedido de Delivery via App*\n";
+            msgStr += "--------------------------------------\n\n";
+            
+            let totalGeneralPrice = 0;
+            cart.forEach(item => {
+                const subtotal = item.unitPrice * item.quantity;
+                totalGeneralPrice += subtotal;
+                
+                msgStr += `• *${item.quantity}x* ${item.name} (${item.sizeLabel})\n`;
+                msgStr += `  Valor un: ${formatMoney(item.unitPrice)} | *Subtotal: ${formatMoney(subtotal)}*\n\n`;
+            });
+
+            msgStr += "--------------------------------------\n";
+            msgStr += `⭐ *TOTAL DO PEDIDO: ${formatMoney(totalGeneralPrice)}*\n\n`;
+            
+            msgStr += "📋 *DADOS DE ENTREGA:*\n";
+            msgStr += `*Nome:* ${inpName.value.trim()}\n`;
+            
+            let complStr = inpCompl.value.trim() ? ` (Compl: ${inpCompl.value.trim()})` : '';
+            msgStr += `*Endereço:* ${inpAddr.value.trim()}, Nº ${inpNum.value.trim()} - Bairro: ${inpBairro.value.trim()}${complStr}\n`;
+            msgStr += `*Telefone:* ${inpPhone.value.trim()}\n\n`;
+            msgStr += "🚀 *Agradecemos a preferência! Seu pedido está sendo enviado.*";
+
+            // 4. Encode message and launch external Intent URL
+            const finalEncodedUrl = `https://wa.me/5511992525810?text=${encodeURIComponent(msgStr)}`;
+            
+            // Open link locally (intercepted on Android side)
+            window.open(finalEncodedUrl, '_blank');
+
+            // 5. Ask user if they wish to clear cart now
+            setTimeout(() => {
+                const wishToClear = confirm("Seu pedido foi direcionado ao WhatsApp! Deseja limpar o carrinho de compras agora?");
+                if (wishToClear) {
+                    cart = [];
+                    // Clear inputs too as standard polish
+                    inpName.value = "";
+                    inpAddr.value = "";
+                    inpNum.value = "";
+                    inpBairro.value = "";
+                    inpCompl.value = "";
+                    inpPhone.value = "";
+                    updateUI();
+                }
+            }, 1000);
+        }
+
+        // On window load bootstrap
+        window.addEventListener('DOMContentLoaded', () => {
+            // Restore from localStorage if any exists
+            try {
+                const savedData = localStorage.getItem('rossi_pizzaria_cart');
+                if (savedData) {
+                    cart = JSON.parse(savedData);
+                }
+            } catch(e) {
+                cart = [];
+            }
+
+            renderMenuProducts();
+            updateUI();
+        });
+    </script>
+</body>
+</html>
